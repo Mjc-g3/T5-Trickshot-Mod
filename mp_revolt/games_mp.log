@@ -1,0 +1,60 @@
+  0:00 ------------------------------------------------------------
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\tdm\mapname\mp_mountain\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\tdm\mapname\mp_mountain\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0\g_logTimeStampInSeconds\0
+  0:00 REVOLT barriers: mode lowered, lowest spawn z 120.135, drop 500
+  0:00 REVOLT barrier lowered: (-1152, -11904, -27380)
+  0:00 REVOLT barrier removed: (2253, -2736, 174)
+  0:00 REVOLT barrier removed: (3640, -2476, 260)
+  0:00 REVOLT barrier removed: (3719, -2074, 158)
+  0:00 REVOLT barrier lowered: (3926, -1257, 114)
+  0:00 REVOLT barrier removed: (2309, 1724, 133)
+  0:00 REVOLT barrier removed: (3709, 1728, 133)
+  0:00 REVOLT barrier lowered: (2040, 500, -248)
+  0:00 REVOLT barrier removed: (2945, 1724, 133)
+  0:00 REVOLT barrier removed: (3876, 636, 124)
+  0:00 REVOLT barrier removed: (3631, -2346, 315)
+  0:00 REVOLT barrier removed: (-1152, -11904, 13608)
+  0:00 REVOLT barrier lowered: (1699, -32, 52)
+  0:00 REVOLT barrier removed: (3590, -3405, 226)
+  0:00 REVOLT barriers: 4 lowered, 10 removed
+  0:00 J;951946;1;MagicOGK
+  0:05 J;0;0;[3arc]democlient
+  0:48 ShutdownGame:
+  0:48 ------------------------------------------------------------
+  0:00 ------------------------------------------------------------
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\sd\mapname\mp_mountain\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\sd\mapname\mp_mountain\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0\g_logTimeStampInSeconds\0
+  0:00 REVOLT barriers: mode lowered, lowest spawn z 182.2, drop 500
+  0:00 REVOLT barrier lowered: (-1152, -11904, -27380)
+  0:00 REVOLT barrier lowered: (2253, -2736, 174)
+  0:00 REVOLT barrier removed: (3640, -2476, 260)
+  0:00 REVOLT barrier lowered: (3719, -2074, 158)
+  0:00 REVOLT barrier lowered: (3926, -1257, 114)
+  0:00 REVOLT barrier lowered: (2309, 1724, 133)
+  0:00 REVOLT barrier lowered: (3709, 1728, 133)
+  0:00 REVOLT barrier lowered: (2040, 500, -248)
+  0:00 REVOLT barrier lowered: (2945, 1724, 133)
+  0:00 REVOLT barrier lowered: (3876, 636, 124)
+  0:00 REVOLT barrier removed: (3631, -2346, 315)
+  0:00 REVOLT barrier removed: (-1152, -11904, 13608)
+  0:00 REVOLT barrier lowered: (1699, -32, 52)
+  0:00 REVOLT barrier removed: (3590, -3405, 226)
+  0:00 REVOLT barriers: 10 lowered, 4 removed
+  0:00 J;951946;1;MagicOGK
+  0:03 J;0;2;Phil McCracken
+  0:03 J;0;3;Mala Mike
+  0:06 J;0;0;[3arc]democlient
+  0:37 Q;0;0;[3arc]democlient
+  0:42 Q;951946;1;MagicOGK
+  0:42 ShutdownGame:
+  0:42 ------------------------------------------------------------
+  0:00 ------------------------------------------------------------
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\dm\mapname\mp_cairo\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0
+  0:00 InitGame: \com_maxclients\32\fs_game\mods/mp_revolt\g_gametype\dm\mapname\mp_cairo\playlist\1\playlist_enabled\0\playlist_entry\0\protocol\4738\scr_team_fftype\0\shortversion\r5369\sv_disableClientConsole\0\sv_floodprotect\4\sv_hostname\BlackOpsPrivate\sv_maxclients\24\sv_maxPing\0\sv_maxRate\5000\sv_minPing\0\sv_pure\0\sv_ranked\0\sv_security\1\sv_voice\1\xblive_basictraining\0\xblive_privatematch\1\xblive_rankedmatch\0\xblive_wagermatch\0\g_logTimeStampInSeconds\0
+  0:00 REVOLT barriers: mode lowered, lowest spawn z -76.526, drop 500
+  0:00 REVOLT barrier lowered: (-116, 2732, -291)
+  0:00 REVOLT barrier removed: (268, 1068, 3616)
+  0:00 REVOLT barriers: 1 lowered, 1 removed
+  0:00 J;951946;1;MagicOGK
+  0:09 ShutdownGame:
+  0:09 ------------------------------------------------------------
