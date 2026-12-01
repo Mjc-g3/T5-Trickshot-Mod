@@ -1,0 +1,263 @@
+#include "ui/menudef.h"
+
+// REVOLT: preset classes popup (opened from the private match lobby, slot 8).
+// Writes a preset straight into one of your Create-a-Class slots
+// (customclass1-5) with statwriteddl cacLoadouts <class> <field> <value>,
+// then uploadstats. Field names are the ones the stock class script reads
+// (maps/mp/gametypes/_class.gsc): primary, primaryattachment, primarycamo,
+// secondary, secondaryattachment, primarygrenade, specialgrenade, equipment,
+// specialty1, specialty2, specialty3.
+// (equipclassitem was tried first and did nothing from this popup.)
+//
+// Item numbers (mp/statstable.csv): l96a1 43, wa2000 45, dragunov 42, psg1 44,
+//   python 5, asp 1, cz75 2, makarov 4, hatchet (tomahawk) 65, willy_pete 67,
+//   tactical_insertion 76, lightweight pro 151, sleight of hand pro 167,
+//   marathon pro 171.
+// Attachment numbers (mp/attachmenttable.csv): none 0, vzoom 5, speed 20.
+// Camo: 15 = gold.
+//
+// Overkill: T5 has no Overkill perk, but the secondary slot takes any weapon
+// number, so writing a primary weapon into "secondary" gives a two-primary
+// class. The OVERKILL row only rewrites secondary, secondaryattachment (0,
+// so a leftover pistol attachment can't make an invalid weapon) and
+// secondarycamo (gold) - pick a sniper preset first, then a shotgun.
+//   shotguns: hs10 47, ithaca (Stakeout) 48, rottweil72 (Olympia) 49,
+//   spas 50, hs10dw 51.
+//   colors (match main menu v2): black 0.043 0.043 0.047, tile 0.078 0.078 0.086, orange 1 0.478 0.102, muted 0.54 0.54 0.56
+
+#define TARGET_CLASS	( dvarString( revolt_class_name ) )
+
+#define WRITE_PRESET( priIdx, secIdx, priAtt, secAtt, label ) \
+		execnow statwriteddl cacLoadouts TARGET_CLASS primary priIdx; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS primaryattachment priAtt; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS primarycamo 15; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondary secIdx; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondaryattachment secAtt; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondarycamo 0; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS primarygrenade 65; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS specialgrenade 67; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS equipment 76; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS specialty1 151; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS specialty2 167; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS specialty3 171; \
+		exec "uploadstats"; \
+		setdvar revolt_preset "0"; \
+		execnow set revolt_preset_msg ( label + "  ->  CUSTOM CLASS " + dvarInt( revolt_preset_slot ) );
+
+// overkill: only the secondary weapon changes, the rest of the class stays
+#define WRITE_OVERKILL( secIdx, label ) \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondary secIdx; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondaryattachment 0; \
+		execnow statwriteddl cacLoadouts TARGET_CLASS secondarycamo 15; \
+		exec "uploadstats"; \
+		setdvar revolt_preset "0"; \
+		execnow set revolt_preset_msg ( "+ " + label + "  ->  CUSTOM CLASS " + dvarInt( revolt_preset_slot ) );
+
+#define MENU_BUTTON( ypos, label, cmds ) \
+		BUTTON( 200, ypos, 240, label, cmds )
+
+#define BUTTON( xpos, ypos, width, label, cmds ) \
+		itemDef \
+		{ \
+			rect xpos ypos width 24 0 0 \
+			type 1 \
+			style 1 \
+			backcolor 0 0 0 0 \
+			forecolor 1 1 1 0.9 \
+			textscale 0.33 \
+			textalignx 12 \
+			textaligny 18 \
+			text label \
+			visible 1 \
+			onFocus \
+			{ \
+				setitemcolor self forecolor 0.043 0.043 0.047 1; \
+				setitemcolor self backcolor 1 0.478 0.102 1; \
+			} \
+			leaveFocus \
+			{ \
+				setitemcolor self forecolor 1 1 1 0.9; \
+				setitemcolor self backcolor 0 0 0 0; \
+			} \
+			action \
+			{ \
+				cmds \
+			} \
+		}
+
+// one Create-a-Class slot button (1-5) plus a lime underline while it is the target
+#define SLOT_Y		140
+#define SLOT_BUTTON( xpos, num, numText, className ) \
+		itemDef \
+		{ \
+			rect xpos SLOT_Y 44 24 0 0 \
+			type 1 \
+			style 1 \
+			backcolor 1 1 1 0.06 \
+			forecolor 1 1 1 0.9 \
+			textscale 0.33 \
+			textalignx 17 \
+			textaligny 18 \
+			text numText \
+			visible 1 \
+			onFocus \
+			{ \
+				setitemcolor self forecolor 0.043 0.043 0.047 1; \
+				setitemcolor self backcolor 1 0.478 0.102 1; \
+			} \
+			leaveFocus \
+			{ \
+				setitemcolor self forecolor 1 1 1 0.9; \
+				setitemcolor self backcolor 1 1 1 0.06; \
+			} \
+			action \
+			{ \
+				setdvar revolt_preset_slot numText; \
+				setdvar revolt_class_name className; \
+				setdvar revolt_preset_msg ""; \
+			} \
+		} \
+		itemDef \
+		{ \
+			rect xpos 164 44 2 0 0 \
+			style 1 \
+			backcolor 1 0.478 0.102 1 \
+			visible when( dvarInt( revolt_preset_slot ) == num ) \
+			decoration \
+		}
+
+{
+	menuDef
+	{
+		name "revolt_presets"
+		rect 0 0 640 480 0 0
+		popup
+		onOpen
+		{
+			if( dvarInt( revolt_preset_slot ) < 1 || dvarInt( revolt_preset_slot ) > 5 )
+			{
+				setdvar revolt_preset_slot "1";
+			}
+			execnow set revolt_class_name ( "customclass" + dvarInt( revolt_preset_slot ) );
+			setdvar revolt_preset_msg "";
+		}
+		onEsc
+		{
+			close self;
+		}
+
+		// dim the whole screen (fullscreen alignment, so it also covers widescreen sides)
+		itemDef
+		{
+			rect 0 0 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
+			style 1
+			backcolor 0 0 0 0.6
+			visible 1
+			decoration
+		}
+
+		// panel
+		itemDef
+		{
+			rect 190 55 260 365 0 0
+			style 1
+			backcolor 0.078 0.078 0.086 1
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			rect 190 55 260 2 0 0
+			style 1
+			backcolor 1 0.478 0.102 1
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			rect 200 65 240 24 0 0
+			type 1
+			textscale 0.4
+			textaligny 20
+			forecolor 1 0.478 0.102 1
+			text "PRESET CLASSES"
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			rect 200 91 240 20 0 0
+			type 1
+			textscale 0.22
+			textaligny 14
+			forecolor 1 1 1 0.7
+			text "Writes the preset into a Create-a-Class slot"
+			visible 1
+			decoration
+		}
+
+		// target slot: pick 1-5
+		itemDef
+		{
+			rect 200 116 240 20 0 0
+			type 1
+			textscale 0.25
+			textaligny 16
+			forecolor 1 0.478 0.102 1
+			exp text ( "WRITE TO:  CUSTOM CLASS " + dvarInt( revolt_preset_slot ) )
+			visible 1
+			decoration
+		}
+		SLOT_BUTTON( 200, 1, "1", "customclass1" )
+		SLOT_BUTTON( 248, 2, "2", "customclass2" )
+		SLOT_BUTTON( 296, 3, "3", "customclass3" )
+		SLOT_BUTTON( 344, 4, "4", "customclass4" )
+		SLOT_BUTTON( 392, 5, "5", "customclass5" )
+
+		MENU_BUTTON( 178, "L96A1 TRICKSHOT", WRITE_PRESET( 43, 5, 5, 20, "L96A1 TRICKSHOT" ) )
+		MENU_BUTTON( 204, "WA2000 TRICKSHOT", WRITE_PRESET( 45, 1, 5, 0, "WA2000 TRICKSHOT" ) )
+		MENU_BUTTON( 230, "DRAGUNOV TRICKSHOT", WRITE_PRESET( 42, 2, 5, 0, "DRAGUNOV TRICKSHOT" ) )
+		MENU_BUTTON( 256, "PSG1 TRICKSHOT", WRITE_PRESET( 44, 4, 5, 0, "PSG1 TRICKSHOT" ) )
+
+		// overkill: swap the secondary for a shotgun (2x2)
+		itemDef
+		{
+			rect 200 286 240 20 0 0
+			type 1
+			textscale 0.25
+			textaligny 16
+			forecolor 1 0.478 0.102 1
+			text "OVERKILL SECONDARY"
+			visible 1
+			decoration
+		}
+		BUTTON( 200, 308, 118, "STAKEOUT", WRITE_OVERKILL( 48, "STAKEOUT" ) )
+		BUTTON( 322, 308, 118, "SPAS-12", WRITE_OVERKILL( 50, "SPAS-12" ) )
+		BUTTON( 200, 334, 118, "OLYMPIA", WRITE_OVERKILL( 49, "OLYMPIA" ) )
+		BUTTON( 322, 334, 118, "HS-10", WRITE_OVERKILL( 47, "HS-10" ) )
+
+		// result line
+		itemDef
+		{
+			rect 200 366 240 20 0 0
+			type 1
+			textscale 0.25
+			textaligny 14
+			forecolor 1 0.478 0.102 1
+			exp text ( dvarString( revolt_preset_msg ) )
+			visible 1
+			decoration
+		}
+		itemDef
+		{
+			rect 200 392 240 20 0 0
+			type 1
+			textscale 0.22
+			textaligny 14
+			forecolor 0.54 0.54 0.56 1
+			text "ESC  BACK"
+			visible 1
+			decoration
+		}
+	}
+}

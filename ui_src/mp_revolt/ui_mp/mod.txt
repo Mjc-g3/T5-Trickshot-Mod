@@ -1,0 +1,6 @@
+// The game loads a mod's menus only from this exact file name: ui_mp/mod.txt
+{
+	loadMenu { "ui_mp/revolt_main_text.menu" }
+	loadMenu { "ui_mp/revolt_privatelobby.menu" }
+	loadMenu { "ui_mp/revolt_presets.menu" }
+}
