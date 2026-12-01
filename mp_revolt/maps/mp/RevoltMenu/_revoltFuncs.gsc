@@ -3914,13 +3914,10 @@ maxammoweapon()
 // pers["classPreset"] from the Revolt menu.
 // To change a preset, edit revoltPresetData() - keep the names in sync with
 // ui_src/mp_revolt/ui_mp/revolt_presets.menu.
-// Presets 5-8 are overkill classes: two primaries (both gold), no pistol.
-// BO1 create-a-class can't hold two primaries, so these are given by
-// script on spawn (dvar revolt_preset) instead of written to a CAC slot.
 // ---------------------------------------------------------------------
 revoltPresetCount()
 {
-    return 8;
+    return 4;
 }
 
 revoltPresetData(index)
@@ -3957,31 +3954,6 @@ revoltPresetData(index)
             p.name = "PSG1 TRICKSHOT";
             p.primary = "psg1_vzoom_mp";
             p.secondary = "makarov_mp";
-            break;
-        // overkill classes
-        case 5:
-            p.name = "L96A1 + WA2000 OVERKILL";
-            p.primary = "l96a1_vzoom_mp";
-            p.secondary = "wa2000_vzoom_mp";
-            p.overkill = true;
-            break;
-        case 6:
-            p.name = "L96A1 + OLYMPIA OVERKILL";
-            p.primary = "l96a1_vzoom_mp";
-            p.secondary = "rottweil72_mp";
-            p.overkill = true;
-            break;
-        case 7:
-            p.name = "L96A1 + SPAS-12 OVERKILL";
-            p.primary = "l96a1_vzoom_mp";
-            p.secondary = "spas_mp";
-            p.overkill = true;
-            break;
-        case 8:
-            p.name = "L96A1 + SKORPION OVERKILL";
-            p.primary = "l96a1_vzoom_mp";
-            p.secondary = "skorpion_mp";
-            p.overkill = true;
             break;
         default:
             return undefined;
@@ -4030,14 +4002,7 @@ revoltApplyPreset(index, announce)
     self giveWeapon(p.primary, 0, self calcWeaponOptions(p.camo, 0, 0, 0, 0));
     self rememberCamo(p.primary, p.camo); // canswaps / nac keep the preset camo
     self giveMaxAmmo(p.primary);
-    if(isDefined(p.overkill) && p.overkill)
-    {
-        // overkill: second primary gets the same camo
-        self giveWeapon(p.secondary, 0, self calcWeaponOptions(p.camo, 0, 0, 0, 0));
-        self rememberCamo(p.secondary, p.camo);
-    }
-    else
-        self giveWeapon(p.secondary);
+    self giveWeapon(p.secondary);
     self giveMaxAmmo(p.secondary);
 
     // lethal + tactical: swap whatever the class had (same way as the weapons menu)
